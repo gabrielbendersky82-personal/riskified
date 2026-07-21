@@ -41,7 +41,7 @@ export const content = {
   role: "Product Manager",
   // Public URL the site will live at. Update to the real Vercel domain after the
   // first deploy so OG/social link previews resolve correctly.
-  siteUrl: "https://gaby-for-riskified.vercel.app",
+  siteUrl: "https://riskified.vercel.app",
   seoDescription:
     "Gaby Bendersky's application for the Product Manager role at Riskified — AI products shipped to production, a product line grown past 50% of company ARR, record enterprise retention, and a career spent on one question: what makes people trust a product.",
 
