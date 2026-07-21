@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* "Applied" — a light, airy, monochrome system inspired by the target company's
+   visual language: thin large type, hairline editorial columns, rounded tonal
+   cards, pill buttons. Color comes from the cards, not the UI chrome. */
+:root {
+  --bg: #ffffff;
+  --surface: #f5f6f9;
+  --fg: #111318;
+  --fg-2: #33363d;
+  --muted: #6c7179;
+  --faint: #aeb3bb;
+  --line: #e6e8ec;
+  --line-strong: #d7dae0;
+  --btn: #111318;
+  --btn-ink: #ffffff;
+  --grad-a: #f4f5f9;
+  --grad-b: #eceef5;
+  /* Tonal card palette (constant across themes) */
+  --card-cool-a: #4a74b4;
+  --card-cool-b: #21406d;
+  --card-warm-a: #cf9a56;
+  --card-warm-b: #8a5622;
+  --card-dark: #15171c;
+  --on-card: #ffffff;
+  --on-card-dim: rgba(255, 255, 255, 0.72);
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b0c0f;
+  --surface: #121318;
+  --fg: #f3f4f6;
+  --fg-2: #cfd2d7;
+  --muted: #9aa0a8;
+  --faint: #5c626a;
+  --line: #22252b;
+  --line-strong: #2c3037;
+  --btn: #f3f4f6;
+  --btn-ink: #0b0c0f;
+  --grad-a: #121318;
+  --grad-b: #16181e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0c0f;
+    --surface: #121318;
+    --fg: #f3f4f6;
+    --fg-2: #cfd2d7;
+    --muted: #9aa0a8;
+    --faint: #5c626a;
+    --line: #22252b;
+    --line-strong: #2c3037;
+    --btn: #f3f4f6;
+    --btn-ink: #0b0c0f;
+    --grad-a: #121318;
+    --grad-b: #16181e;
+  }
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+/* Dark→light statement fade (signature fade) */
+.fade-text {
+  background: linear-gradient(178deg, var(--fg) 20%, var(--faint) 94%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.fade-text .solid {
+  -webkit-text-fill-color: var(--fg);
+  color: var(--fg);
+}
+
+/* Tonal case-study cards */
+.card-cool {
+  background: linear-gradient(158deg, var(--card-cool-a), var(--card-cool-b));
+}
+.card-warm {
+  background: linear-gradient(158deg, var(--card-warm-a), var(--card-warm-b));
+}
+.card-dark {
+  background: var(--card-dark);
+}
+.card-texture {
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.06) 1px,
+    transparent 1px
+  );
+  background-size: 9px 9px;
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%);
+  mask-image: linear-gradient(180deg, #000, transparent 70%);
+}
+.venn circle {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.6);
+  stroke-width: 1;
+}
+
+.panel-grad {
+  background: linear-gradient(180deg, var(--grad-a), var(--grad-b));
+}
+
+/* Reveal-on-scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-fade-up {
+    animation: none !important;
+  }
+}

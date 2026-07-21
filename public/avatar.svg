@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480" role="img" aria-label="Illustrated portrait of Gaby Bendersky">
+  <defs>
+    <clipPath id="circle"><circle cx="240" cy="240" r="220"/></clipPath>
+    <radialGradient id="bg" cx="50%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#f3f1fb"/>
+      <stop offset="70%" stop-color="#eceaf4"/>
+      <stop offset="100%" stop-color="#e2dfee"/>
+    </radialGradient>
+    <linearGradient id="sweater" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5f7cc4"/>
+      <stop offset="100%" stop-color="#4c66aa"/>
+    </linearGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#0d8a6a" opacity="0.14"/>
+    </pattern>
+  </defs>
+
+  <style>
+    .float { animation: float 6s ease-in-out infinite; }
+    .blink { transform-box: fill-box; transform-origin: center; animation: blink 4.6s infinite; }
+    .ring  { transform-box: fill-box; transform-origin: center; animation: spin 36s linear infinite; }
+    .glow  { animation: pulse 5s ease-in-out infinite; }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    @keyframes blink { 0%, 91%, 100% { transform: scaleY(1); } 94% { transform: scaleY(0.06); } 97% { transform: scaleY(1); } }
+    @keyframes spin  { to { transform: rotate(360deg); } }
+    @keyframes pulse { 0%,100% { opacity: 0.35; } 50% { opacity: 0.7; } }
+    @media (prefers-reduced-motion: reduce) {
+      .float, .blink, .ring, .glow { animation: none; }
+    }
+  </style>
+
+  <!-- Glow behind the circle -->
+  <circle class="glow" cx="240" cy="240" r="228" fill="#0d8a6a" opacity="0.35"/>
+
+  <!-- Portrait disc -->
+  <g clip-path="url(#circle)">
+    <rect x="0" y="0" width="480" height="480" fill="url(#bg)"/>
+    <rect x="0" y="0" width="480" height="480" fill="url(#dots)"/>
+
+    <g class="float">
+      <!-- Shoulders / sweater -->
+      <path d="M60 480 C70 380 130 340 240 340 C350 340 410 380 420 480 Z" fill="url(#sweater)"/>
+      <path d="M170 356 C190 388 290 388 310 356 L310 372 C290 402 190 402 170 372 Z" fill="#42599a"/>
+      <!-- Shirt collar -->
+      <g>
+        <path d="M182 340 L240 372 L204 396 C188 380 182 362 182 340 Z" fill="#f4f6fa"/>
+        <path d="M298 340 L240 372 L276 396 C292 380 298 362 298 340 Z" fill="#f4f6fa"/>
+        <path d="M188 346 L236 372 M194 356 L230 376 M292 346 L244 372 M286 356 L250 376" stroke="#9db3d4" stroke-width="2.4" fill="none"/>
+      </g>
+
+      <!-- Neck -->
+      <path d="M206 296 L274 296 L274 352 C274 368 206 368 206 352 Z" fill="#e0b08c"/>
+      <path d="M206 300 C226 318 254 318 274 300 L274 316 C254 332 226 332 206 316 Z" fill="#cf9c78" opacity="0.55"/>
+
+      <!-- Ears -->
+      <ellipse cx="148" cy="226" rx="15" ry="23" fill="#e6b992"/>
+      <ellipse cx="332" cy="226" rx="15" ry="23" fill="#e6b992"/>
+
+      <!-- Face -->
+      <path d="M150 194 C150 128 190 92 240 92 C290 92 330 128 330 194 C330 260 294 322 240 322 C186 322 150 260 150 194 Z" fill="#ecc19b"/>
+
+      <!-- cheek warmth -->
+      <ellipse cx="184" cy="238" rx="14" ry="9" fill="#dd9f74" opacity="0.35"/>
+      <ellipse cx="296" cy="238" rx="14" ry="9" fill="#dd9f74" opacity="0.35"/>
+
+      <!-- Nose (sits fully above the beard) -->
+      <path d="M240 198 C237 216 232 228 227 236 C233 243 247 243 253 236 C248 228 243 216 240 198 Z" fill="#dda87f"/>
+
+      <!-- Beard: covers jaw/chin with a mouth opening (evenodd) -->
+      <path fill-rule="evenodd" fill="#3a3128" d="
+        M150 212
+        C158 246 178 258 198 260
+        C212 252 226 250 240 250
+        C254 250 268 252 282 260
+        C302 258 322 246 330 212
+        C334 246 328 272 314 292
+        C296 320 272 332 240 332
+        C208 332 184 320 166 292
+        C152 272 146 246 150 212
+        Z
+        M240 270
+        C222 270 206 276 206 286
+        C206 299 224 306 240 306
+        C256 306 274 299 274 286
+        C274 276 258 270 240 270
+        Z"/>
+      <!-- Mustache: slightly darker band above the mouth opening -->
+      <path d="M210 264 C222 256 258 256 270 264 C260 261 220 261 210 264 Z" fill="#2e2620"/>
+
+      <!-- Salt & pepper: chin patch and side streaks -->
+      <path d="M224 308 C232 318 248 318 256 308 C252 320 228 320 224 308 Z" fill="#b3aca3" opacity="0.85"/>
+      <path d="M168 262 C174 280 186 296 200 304 C182 300 168 286 160 266 Z" fill="#a29b92" opacity="0.85"/>
+      <path d="M312 262 C306 280 294 296 280 304 C298 300 312 286 320 266 Z" fill="#a29b92" opacity="0.85"/>
+      <path d="M186 278 C192 290 200 298 210 304 C198 302 188 292 182 280 Z" fill="#b0a9a0" opacity="0.6"/>
+      <path d="M294 278 C288 290 280 298 270 304 C282 302 292 292 298 280 Z" fill="#b0a9a0" opacity="0.6"/>
+
+      <!-- Mouth inside the opening: warm wide smile -->
+      <path d="M213 279 C228 298 252 298 267 279" stroke="#8a4f3d" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <path d="M225 296 C234 302 246 302 255 296" stroke="#d29b7e" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.9"/>
+
+      <!-- Eyes (blink group) -->
+      <g class="blink">
+        <ellipse cx="198" cy="203" rx="19" ry="11.5" fill="#fff"/>
+        <ellipse cx="282" cy="203" rx="19" ry="11.5" fill="#fff"/>
+        <circle cx="200" cy="205" r="8" fill="#5b4232"/>
+        <circle cx="280" cy="205" r="8" fill="#5b4232"/>
+        <circle cx="200" cy="205" r="3.8" fill="#2c1f16"/>
+        <circle cx="280" cy="205" r="3.8" fill="#2c1f16"/>
+        <circle cx="202.5" cy="202" r="2" fill="#fff"/>
+        <circle cx="282.5" cy="202" r="2" fill="#fff"/>
+      </g>
+
+      <!-- Eyebrows -->
+      <path d="M172 180 C184 169 208 168 222 176 C210 165 182 166 172 180 Z" fill="#2e2620"/>
+      <path d="M308 180 C296 169 272 168 258 176 C270 165 298 166 308 180 Z" fill="#2e2620"/>
+
+      <!-- Hair: curly mass with scalloped edge -->
+      <g fill="#2a221c">
+        <path d="M146 208 C138 148 162 96 210 80 C228 68 252 68 270 80 C318 96 342 148 334 208 C330 184 322 166 312 156 C302 138 288 126 270 120 C252 112 228 112 210 120 C192 126 178 138 168 156 C158 166 150 184 146 208 Z"/>
+        <circle cx="184" cy="110" r="18"/>
+        <circle cx="212" cy="92" r="19"/>
+        <circle cx="244" cy="86" r="19"/>
+        <circle cx="276" cy="94" r="18"/>
+        <circle cx="302" cy="112" r="16"/>
+        <circle cx="164" cy="134" r="15"/>
+        <circle cx="320" cy="136" r="14"/>
+        <circle cx="152" cy="162" r="13"/>
+        <circle cx="330" cy="164" r="12"/>
+      </g>
+      <!-- subtle hair highlights -->
+      <circle cx="206" cy="104" r="6" fill="#453b32" opacity="0.9"/>
+      <circle cx="252" cy="94" r="6" fill="#453b32" opacity="0.9"/>
+      <circle cx="292" cy="116" r="5" fill="#453b32" opacity="0.9"/>
+      <circle cx="172" cy="132" r="5" fill="#453b32" opacity="0.9"/>
+
+      <!-- sideburns joining beard -->
+      <path d="M150 198 C150 222 154 240 164 254 L174 226 C164 218 156 208 150 198 Z" fill="#332a22"/>
+      <path d="M330 198 C330 222 326 240 316 254 L306 226 C316 218 324 208 330 198 Z" fill="#332a22"/>
+    </g>
+  </g>
+
+  <!-- Border + rotating accent ring -->
+  <circle cx="240" cy="240" r="220" fill="none" stroke="#ffffff" stroke-width="8"/>
+  <circle class="ring" cx="240" cy="240" r="230" fill="none" stroke="#0d8a6a" stroke-width="3.5" stroke-dasharray="10 18" stroke-linecap="round"/>
+</svg>
